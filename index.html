@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background: #000; }
+        iframe { border: none; width: 100%; height: 100%; }
+        
+        #fs-btn {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            opacity: 0.3; /* Stays subtle until hovered */
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 10px;
+            font-family: sans-serif;
+            transition: opacity 0.3s;
+            z-index: 9999;
+        }
+        #fs-btn:hover { opacity: 1; background: rgba(255, 255, 255, 0.4); }
+    </style>
+</head>
+<body>
+
+    <!-- CHANGE THE URL BELOW TO YOUR GAME LINK -->
+    <iframe id="main-frame" src="https://turbowarp.org"></iframe>
+
+    <button id="fs-btn" onclick="launchFullscreen()">Fullscreen</button>
+
+    <script>
+        const gameUrl = "https://turbowarp.org";
+
+        function launchFullscreen() {
+            const win = window.open('about:blank', '_blank');
+            if (win) {
+                win.document.body.style.margin = '0';
+                win.document.body.style.height = '100vh';
+                win.document.body.style.background = '#000';
+                const ifr = win.document.createElement('iframe');
+                ifr.style.border = 'none';
+                ifr.style.width = '100%';
+                ifr.style.height = '100%';
+                ifr.src = gameUrl;
+                win.document.body.appendChild(ifr);
+            } else {
+                alert("Pop-up blocked. Click the address bar to allow.");
+            }
+        }
+    </script>
+</body>
+</html>
